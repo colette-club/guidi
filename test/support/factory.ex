@@ -14,4 +14,16 @@ defmodule Guidi.Factory do
     |> merge_attributes(Map.drop(attrs, [:api_key_raw]))
     |> evaluate_lazy_attributes()
   end
+
+  def guide_progress_factory do
+    %Guidi.Guides.GuideProgress{
+      app: build(:app),
+      user_id: sequence(:user_id, &"user_#{&1}"),
+      guide_id: sequence(:guide_id, &"guide_#{&1}"),
+      completed_steps: 5,
+      total_steps: 10,
+      skipped: false,
+      completed_at: DateTime.utc_now() |> DateTime.truncate(:second)
+    }
+  end
 end
