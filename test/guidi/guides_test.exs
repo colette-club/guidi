@@ -75,6 +75,36 @@ defmodule Guidi.GuidesTest do
     end
   end
 
+  describe "mark_guide_not_applicable/1" do
+    test "inserts a not_applicable guide progress", %{app: app} do
+      attrs = %{app_id: app.id, user_id: "user_1", guide_id: "returning_user_v1"}
+
+      assert {:ok, progress} = Guides.mark_guide_not_applicable(attrs)
+      assert progress.not_applicable == true
+      assert progress.skipped == false
+      assert progress.completed_steps == 0
+      assert progress.total_steps == 0
+      assert progress.completed_at != nil
+    end
+
+    test "upserts existing guide progress to not_applicable", %{app: app} do
+      insert(:guide_progress,
+        app: app,
+        user_id: "user_1",
+        guide_id: "returning_user_v1",
+        completed_steps: 3,
+        total_steps: 5,
+        skipped: false
+      )
+
+      attrs = %{app_id: app.id, user_id: "user_1", guide_id: "returning_user_v1"}
+
+      assert {:ok, progress} = Guides.mark_guide_not_applicable(attrs)
+      assert progress.not_applicable == true
+      assert length(Guides.list_guide_progresses(app.id, "user_1")) == 1
+    end
+  end
+
   describe "delete_guide_progress/3" do
     test "deletes a specific guide progress", %{app: app} do
       insert(:guide_progress, app: app, user_id: "user_1", guide_id: "welcome_v1")

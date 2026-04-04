@@ -23,6 +23,7 @@ defmodule Guidi.Factory do
       completed_steps: 5,
       total_steps: 10,
       skipped: false,
+      not_applicable: false,
       completed_at: DateTime.utc_now() |> DateTime.truncate(:second)
     }
   end
