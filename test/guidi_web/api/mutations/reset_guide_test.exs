@@ -10,6 +10,7 @@ defmodule GuidiWeb.Api.Mutations.ResetGuideTest do
         completedSteps
         totalSteps
         skipped
+        notApplicable
         completedAt
       }
     }

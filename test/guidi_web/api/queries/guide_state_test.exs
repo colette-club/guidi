@@ -10,6 +10,7 @@ defmodule GuidiWeb.Api.Queries.GuideStateTest do
         completedSteps
         totalSteps
         skipped
+        notApplicable
         completedAt
       }
     }

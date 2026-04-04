@@ -10,6 +10,7 @@ defmodule GuidiWeb.Api.Mutations.MarkGuideSeenTest do
         completedSteps
         totalSteps
         skipped
+        notApplicable
         completedAt
       }
     }
