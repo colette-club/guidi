@@ -2,6 +2,8 @@ app = 'guidi-api-staging'
 primary_region = 'cdg'
 kill_signal = 'SIGTERM'
 
+[build]
+
 [deploy]
   release_command = '/app/bin/migrate'
 
@@ -23,6 +25,6 @@ kill_signal = 'SIGTERM'
   soft_limit = 1000
 
 [[vm]]
-  memory = '1gb'
+  memory = '2gb'
   cpu_kind = 'shared'
   cpus = 1
