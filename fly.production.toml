@@ -34,6 +34,6 @@ kill_timeout = "5s"
     path = "/api/health"
 
 [[vm]]
-  memory = '4gb'
+  memory = '1gb'
   cpu_kind = 'shared'
-  cpus = 4
+  cpus = 1
