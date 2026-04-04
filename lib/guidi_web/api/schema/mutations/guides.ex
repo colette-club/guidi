@@ -24,5 +24,11 @@ defmodule GuidiWeb.Api.Schema.Mutations.Guides do
       arg :user_id, non_null(:string)
       resolve &Resolver.reset_all_guides/3
     end
+
+    field :mark_guide_not_applicable, non_null(:guide_state) do
+      arg :user_id, non_null(:string)
+      arg :guide_id, non_null(:string)
+      resolve &Resolver.mark_guide_not_applicable/3
+    end
   end
 end

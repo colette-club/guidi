@@ -7,6 +7,7 @@ defmodule GuidiWeb.Api.Schema.Types.Guides do
     field :completed_steps, non_null(:integer)
     field :total_steps, non_null(:integer)
     field :skipped, non_null(:boolean)
+    field :not_applicable, non_null(:boolean)
     field :completed_at, non_null(:datetime)
   end
 
